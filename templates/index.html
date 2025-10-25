@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algorithm Visualizer - Aniruddha Narayan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+        }
+
+        .creator {
+            background: #3498db;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-left: 4px solid #3498db;
+        }
+
+        .card h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 15px;
+        }
+
+        .explanation {
+            background: #ecf0f1;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        .explanation h3 {
+            color: #2c3e50;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .explanation p {
+            line-height: 1.8;
+            color: #34495e;
+        }
+
+        .complexity {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 4px;
+            margin: 5px 5px 5px 0;
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .code-section {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 4px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            border: 1px solid #34495e;
+        }
+
+        .code-section h3 {
+            color: #3498db;
+            margin-bottom: 15px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 1.1rem;
+        }
+
+        .code-section pre {
+            margin: 0;
+            white-space: pre;
+            line-height: 1.6;
+        }
+
+        .code-toggle {
+            background: #34495e;
+            color: white;
+            border: 1px solid #2c3e50;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-bottom: 15px;
+            transition: background 0.3s;
+        }
+
+        .code-toggle:hover {
+            background: #2c3e50;
+        }
+
+        .code-content {
+            display: none;
+        }
+
+        .code-content.show {
+            display: block;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .control-group {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input[type="text"], textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #bdc3c7;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        textarea {
+            resize: vertical;
+            font-family: 'Courier New', monospace;
+        }
+
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #2980b9;
+        }
+
+        button:active {
+            background: #21618c;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .result {
+            background: #e8f5e9;
+            border: 1px solid #4caf50;
+            border-radius: 4px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .result h3 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px;
+            background: white;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            border-left: 3px solid #4caf50;
+        }
+
+        .result-item strong {
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .test-cases {
+            background: #fff7ed;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .test-cases h4 {
+            color: #ea580c;
+            margin-bottom: 10px;
+        }
+
+        .test-case-btn {
+            background: #fed7aa;
+            color: #9a3412;
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: none;
+            margin: 5px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .test-case-btn:hover {
+            background: #fdba74;
+        }
+
+        .highlight {
+            background: #fef08a;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        .matrix-input {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .matrix-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .matrix-cell {
+            width: 60px;
+            padding: 8px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .controls {
+                flex-direction: column;
+            }
+
+            .control-group {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Advanced Algorithm Visualizer</h1>
+        <p>Interactive demonstrations of fundamental algorithms</p>
+        <div class="creator">Created by: Aniruddha Narayan</div>
+    </div>
+
+    <div class="container">
+        <!-- MERGE SORT -->
+        <div class="card">
+            <h2>1. Merge Sort Implementation</h2>
+            
+            <div class="explanation">
+                <h3>How It Works</h3>
+                <p>
+                    <strong>Merge Sort</strong> is a divide-and-conquer algorithm that divides the input array into two halves, 
+                    recursively sorts them, and then merges the sorted halves. The <strong>multithreaded version</strong> 
+                    uses parallel processing to sort the left and right halves simultaneously, improving performance on large datasets.
+                </p>
+                <div style="margin-top: 10px;">
+                    <span class="complexity">Time: O(n log n)</span>
+                    <span class="complexity">Space: O(n)</span>
+                    <span class="complexity">Stable: Yes</span>
+                </div>
+            </div>
+
+            <button class="code-toggle" onclick="toggleCode('mergeCode')">View Source Code</button>
+            <div id="mergeCode" class="code-content">
+                <div class="code-section">
+                    <h3>Regular Merge Sort</h3>
+                    <pre>def merge_sort(arr):
+    """Standard merge sort - O(n log n) time, O(n) space"""
+    if len(arr) <= 1:
+        return arr
+    
+    mid = len(arr) // 2
+    left = merge_sort(arr[:mid])
+    right = merge_sort(arr[mid:])
+    
+    return merge(left, right)
+
+def merge(left, right):
+    """Merge two sorted arrays"""
+    result = []
+    i = j = 0
+    
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+    
+    result.extend(left[i:])
+    result.extend(right[j:])
+    return result</pre>
+                </div>
+                <div class="code-section">
+                    <h3>Multithreaded Merge Sort</h3>
+                    <pre>import threading
+
+def merge_sort_multithreaded(arr, max_threads=4):
+    """Multithreaded merge sort for better performance on large arrays"""
+    if len(arr) <= 1:
+        return arr
+    
+    mid = len(arr) // 2
+    left_part = arr[:mid]
+    right_part = arr[mid:]
+    
+    # Use threads only if we have threads available
+    if max_threads > 1:
+        left_sorted = [None]
+        right_sorted = [None]
+        
+        def sort_left():
+            left_sorted[0] = merge_sort_multithreaded(left_part, max_threads // 2)
+        
+        def sort_right():
+            right_sorted[0] = merge_sort_multithreaded(right_part, max_threads // 2)
+        
+        left_thread = threading.Thread(target=sort_left)
+        right_thread = threading.Thread(target=sort_right)
+        
+        left_thread.start()
+        right_thread.start()
+        
+        left_thread.join()
+        right_thread.join()
+        
+        return merge(left_sorted[0], right_sorted[0])
+    else:
+        # Fall back to regular merge sort when no threads left
+        left = merge_sort(left_part)
+        right = merge_sort(right_part)
+        return merge(left, right)</pre>
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="control-group">
+                    <label>Enter Array (comma-separated numbers):</label>
+                    <input type="text" id="mergeArray" placeholder="e.g., 38, 27, 43, 3, 9, 82, 10" 
+                           value="38, 27, 43, 3, 9, 82, 10">
+                </div>
+                <div class="control-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="useMultithreading">
+                        <label for="useMultithreading">Use Multithreading (4 threads)</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="test-cases">
+                <h4>Quick Test Cases:</h4>
+                <button class="test-case-btn" onclick="loadMergeTest(1)">Already Sorted [1,2,3,4,5]</button>
+                <button class="test-case-btn" onclick="loadMergeTest(2)">Reverse Order [5,4,3,2,1]</button>
+                <button class="test-case-btn" onclick="loadMergeTest(3)">Large Random Array</button>
+                <button class="test-case-btn" onclick="loadMergeTest(4)">Duplicates [3,1,4,1,5,9,2,6]</button>
+            </div>
+
+            <button onclick="runMergeSort()">Run Merge Sort</button>
+
+            <div id="mergeResult" class="result">
+                <h3>Results</h3>
+                <div id="mergeOutput"></div>
+            </div>
+        </div>
+
+        <!-- STRING MATCHING -->
+        <div class="card">
+            <h2>2. String Matching Algorithms</h2>
+            
+            <div class="explanation">
+                <h3>How They Work</h3>
+                <p>
+                    <strong>Naive Algorithm:</strong> Checks every possible position in the text for a match with the pattern.
+                    Simple but slow for large texts.
+                </p>
+                <p style="margin-top: 10px;">
+                    <strong>Rabin-Karp Algorithm:</strong> Uses a rolling hash function to efficiently compare the pattern 
+                    with substrings of the text. Much faster on average, especially for multiple pattern searches.
+                </p>
+                <div style="margin-top: 10px;">
+                    <span class="complexity">Naive: O(n×m)</span>
+                    <span class="complexity">Rabin-Karp: O(n+m) average</span>
+                </div>
+            </div>
+
+            <button class="code-toggle" onclick="toggleCode('stringCode')">View Source Code</button>
+            <div id="stringCode" class="code-content">
+                <div class="code-section">
+                    <h3>Naive String Matching Algorithm</h3>
+                    <pre>def naive_string_matching(text, pattern):
+    """
+    Naive/Brute force string matching
+    Time: O(n*m) where n=len(text), m=len(pattern)
+    Space: O(1)
+    """
+    n = len(text)
+    m = len(pattern)
+    positions = []
+    
+    for i in range(n - m + 1):
+        j = 0
+        while j < m and text[i + j] == pattern[j]:
+            j += 1
+        
+        if j == m:  # Pattern found
+            positions.append(i)
+    
+    return positions</pre>
+                </div>
+                <div class="code-section">
+                    <h3>Rabin-Karp Algorithm</h3>
+                    <pre>def rabin_karp(text, pattern, prime=101):
+    """
+    Rabin-Karp string matching using rolling hash
+    Average Time: O(n+m), Worst: O(n*m)
+    Space: O(1)
+    """
+    n = len(text)
+    m = len(pattern)
+    d = 256  # Number of characters in alphabet
+    positions = []
+    
+    if m > n:
+        return positions
+    
+    # Calculate hash value for pattern and first window
+    pattern_hash = 0
+    text_hash = 0
+    h = 1
+    
+    # h = d^(m-1) % prime (for rolling hash)
+    for i in range(m - 1):
+        h = (h * d) % prime
+    
+    # Calculate initial hash values
+    for i in range(m):
+        pattern_hash = (d * pattern_hash + ord(pattern[i])) % prime
+        text_hash = (d * text_hash + ord(text[i])) % prime
+    
+    # Slide pattern over text
+    for i in range(n - m + 1):
+        # Check if hash values match
+        if pattern_hash == text_hash:
+            # Verify character by character (avoid false positives)
+            if text[i:i+m] == pattern:
+                positions.append(i)
+        
+        # Calculate hash for next window (rolling hash)
+        if i < n - m:
+            text_hash = (d * (text_hash - ord(text[i]) * h) + ord(text[i + m])) % prime
+            
+            # Handle negative hash
+            if text_hash < 0:
+                text_hash += prime
+    
+    return positions</pre>
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="control-group">
+                    <label>Text to search in:</label>
+                    <input type="text" id="searchText" placeholder="Enter text" 
+                           value="AABAACAADAABAABA">
+                </div>
+                <div class="control-group">
+                    <label>Pattern to find:</label>
+                    <input type="text" id="searchPattern" placeholder="Enter pattern" 
+                           value="AABA">
+                </div>
+                <div class="control-group">
+                    <label>Algorithm:</label>
+                    <select id="stringAlgorithm">
+                        <option value="naive">Naive (Brute Force)</option>
+                        <option value="rabin_karp">Rabin-Karp (Hash-based)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="test-cases">
+                <h4>Quick Test Cases:</h4>
+                <button class="test-case-btn" onclick="loadStringTest(1)">DNA Sequence</button>
+                <button class="test-case-btn" onclick="loadStringTest(2)">Book Excerpt</button>
+                <button class="test-case-btn" onclick="loadStringTest(3)">Code Search</button>
+                <button class="test-case-btn" onclick="loadStringTest(4)">No Match Example</button>
+            </div>
+
+            <button onclick="runStringMatching()">Find Pattern</button>
+
+            <div id="stringResult" class="result">
+                <h3>Results</h3>
+                <div id="stringOutput"></div>
+            </div>
+        </div>
+
+        <!-- TSP -->
+        <div class="card">
+            <h2>3. Travelling Salesman Problem (TSP)</h2>
+            
+            <div class="explanation">
+                <h3>How They Work</h3>
+                <p>
+                    <strong>Exact Solutions:</strong> <em>Brute Force</em> tries all permutations (slow but optimal), 
+                    while <em>Dynamic Programming (Held-Karp)</em> uses memoization to avoid redundant calculations.
+                </p>
+                <p style="margin-top: 10px;">
+                    <strong>Approximation Solutions:</strong> <em>Nearest Neighbor</em> greedily picks the closest unvisited city, 
+                    and <em>2-Opt</em> improves tours by repeatedly swapping edges that reduce total distance.
+                </p>
+                <div style="margin-top: 10px;">
+                    <span class="complexity">Brute Force: O(n!)</span>
+                    <span class="complexity">DP: O(n²×2ⁿ)</span>
+                    <span class="complexity">Nearest Neighbor: O(n²)</span>
+                    <span class="complexity">2-Opt: O(n²) per iteration</span>
+                </div>
+            </div>
+
+            <button class="code-toggle" onclick="toggleCode('tspCode')">View Source Code</button>
+            <div id="tspCode" class="code-content">
+                <div class="code-section">
+                    <h3>Helper Function</h3>
+                    <pre>def calculate_tour_cost(distance_matrix, tour):
+    """Calculate total cost of a tour"""
+    cost = 0
+    for i in range(len(tour)):
+        cost += distance_matrix[tour[i]][tour[(i + 1) % len(tour)]]
+    return cost</pre>
+                </div>
+                <div class="code-section">
+                    <h3>Brute Force (Exact Solution)</h3>
+                    <pre>import itertools
+
+def tsp_brute_force(distance_matrix):
+    """
+    Exact TSP solution using brute force
+    Time: O(n!), Space: O(n)
+    Only practical for n < 12
+    """
+    n = len(distance_matrix)
+    cities = list(range(n))
+    min_path = None
+    min_cost = float('inf')
+    
+    # Try all permutations starting from city 0
+    for perm in itertools.permutations(cities[1:]):
+        path = [0] + list(perm)
+        cost = calculate_tour_cost(distance_matrix, path)
+        
+        if cost < min_cost:
+            min_cost = cost
+            min_path = path
+    
+    return min_path, min_cost</pre>
+                </div>
+                <div class="code-section">
+                    <h3>Dynamic Programming - Held-Karp (Exact Solution)</h3>
+                    <pre>def tsp_dynamic_programming(distance_matrix):
+    """
+    Exact TSP using dynamic programming (Held-Karp algorithm)
+    Time: O(n^2 * 2^n), Space: O(n * 2^n)
+    Practical for n < 20
+    """
+    n = len(distance_matrix)
+    
+    # memo[mask][i] = (cost, parent) where mask is set of visited cities
+    memo = {}
+    
+    def dp(mask, pos):
+        if mask == (1 << n) - 1:  # All cities visited
+            return distance_matrix[pos][0], 0  # Return to start
+        
+        if (mask, pos) in memo:
+            return memo[(mask, pos)]
+        
+        min_cost = float('inf')
+        best_next = -1
+        
+        for next_city in range(n):
+            if not (mask & (1 << next_city)):  # City not visited
+                new_mask = mask | (1 << next_city)
+                cost = distance_matrix[pos][next_city] + dp(new_mask, next_city)[0]
+                
+                if cost < min_cost:
+                    min_cost = cost
+                    best_next = next_city
+        
+        memo[(mask, pos)] = (min_cost, best_next)
+        return memo[(mask, pos)]
+    
+    # Start from city 0
+    min_cost, _ = dp(1, 0)
+    
+    # Reconstruct path
+    path = [0]
+    mask = 1
+    pos = 0
+    
+    while len(path) < n:
+        _, next_city = memo[(mask, pos)]
+        path.append(next_city)
+        mask |= (1 << next_city)
+        pos = next_city
+    
+    return path, min_cost</pre>
+                </div>
+                <div class="code-section">
+                    <h3>Nearest Neighbor (Approximation)</h3>
+                    <pre>def tsp_nearest_neighbor(distance_matrix, start=0):
+    """
+    Greedy nearest neighbor approximation
+    Time: O(n^2), Space: O(n)
+    Typically within 25% of optimal for random instances
+    """
+    n = len(distance_matrix)
+    unvisited = set(range(n))
+    path = [start]
+    unvisited.remove(start)
+    total_cost = 0
+    
+    current = start
+    while unvisited:
+        nearest = min(unvisited, key=lambda x: distance_matrix[current][x])
+        total_cost += distance_matrix[current][nearest]
+        path.append(nearest)
+        unvisited.remove(nearest)
+        current = nearest
+    
+    # Return to start
+    total_cost += distance_matrix[current][start]
+    
+    return path, total_cost</pre>
+                </div>
+                <div class="code-section">
+                    <h3>2-Opt Improvement (Approximation)</h3>
+                    <pre>def tsp_2opt(distance_matrix, initial_tour=None):
+    """
+    2-opt local search improvement
+    Time: O(n^2) per iteration, typically converges quickly
+    Improves any given tour iteratively
+    """
+    n = len(distance_matrix)
+    
+    if initial_tour is None:
+        tour, _ = tsp_nearest_neighbor(distance_matrix)
+    else:
+        tour = initial_tour[:]
+    
+    improved = True
+    while improved:
+        improved = False
+        for i in range(1, n - 1):
+            for j in range(i + 1, n):
+                # Try reversing tour[i:j+1]
+                new_tour = tour[:i] + tour[i:j+1][::-1] + tour[j+1:]
+                
+                if calculate_tour_cost(distance_matrix, new_tour) < calculate_tour_cost(distance_matrix, tour):
+                    tour = new_tour
+                    improved = True
+                    break
+            if improved:
+                break
+    
+    return tour, calculate_tour_cost(distance_matrix, tour)</pre>
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="control-group">
+                    <label>Distance Matrix (JSON format):</label>
+                    <textarea id="tspMatrix" rows="6" placeholder='[[0,10,15,20],[10,0,35,25],[15,35,0,30],[20,25,30,0]]'>[[0,10,15,20],[10,0,35,25],[15,35,0,30],[20,25,30,0]]</textarea>
+                </div>
+                <div class="control-group">
+                    <label>Algorithm:</label>
+                    <select id="tspAlgorithm">
+                        <option value="brute_force">Brute Force (Exact, slow for n>10)</option>
+                        <option value="dynamic_programming">Dynamic Programming (Exact, faster)</option>
+                        <option value="nearest_neighbor" selected>Nearest Neighbor (Approximation)</option>
+                        <option value="2opt">2-Opt Improvement (Approximation)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="test-cases">
+                <h4>Quick Test Cases:</h4>
+                <button class="test-case-btn" onclick="loadTSPTest(1)">4 Cities (Small)</button>
+                <button class="test-case-btn" onclick="loadTSPTest(2)">5 Cities (Medium)</button>
+                <button class="test-case-btn" onclick="loadTSPTest(3)">6 Cities (Large)</button>
+                <button class="test-case-btn" onclick="loadTSPTest(4)">Symmetric Example</button>
+            </div>
+
+            <button onclick="runTSP()">Solve TSP</button>
+
+            <div id="tspResult" class="result">
+                <h3>Results</h3>
+                <div id="tspOutput"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle code visibility
+        function toggleCode(id) {
+            const element = document.getElementById(id);
+            element.classList.toggle('show');
+        }
+
+        // MERGE SORT
+        function loadMergeTest(testNum) {
+            const tests = {
+                1: "1, 2, 3, 4, 5",
+                2: "5, 4, 3, 2, 1",
+                3: Array.from({length: 20}, () => Math.floor(Math.random() * 100)).join(", "),
+                4: "3, 1, 4, 1, 5, 9, 2, 6"
+            };
+            document.getElementById('mergeArray').value = tests[testNum];
+        }
+
+        async function runMergeSort() {
+            const arrayStr = document.getElementById('mergeArray').value;
+            const useMultithreading = document.getElementById('useMultithreading').checked;
+            
+            const array = arrayStr.split(',').map(x => parseInt(x.trim())).filter(x => !isNaN(x));
+            
+            if (array.length === 0) {
+                alert('Please enter valid numbers!');
+                return;
+            }
+
+            const response = await fetch('/run_merge_sort', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({array, multithreading: useMultithreading})
+            });
+
+            const result = await response.json();
+            
+            const output = `
+                <div class="result-item">
+                    <strong>Original Array:</strong>
+                    <span>[${result.original.join(', ')}]</span>
+                </div>
+                <div class="result-item">
+                    <strong>Sorted Array:</strong>
+                    <span class="highlight">[${result.sorted.join(', ')}]</span>
+                </div>
+                <div class="result-item">
+                    <strong>Method:</strong>
+                    <span>${result.method} Merge Sort</span>
+                </div>
+                <div class="result-item">
+                    <strong>Execution Time:</strong>
+                    <span>${result.time}</span>
+                </div>
+            `;
+            
+            document.getElementById('mergeOutput').innerHTML = output;
+            document.getElementById('mergeResult').classList.add('show');
+        }
+
+        // STRING MATCHING
+        function loadStringTest(testNum) {
+            const tests = {
+                1: {text: "ATCGATCGATCGATCG", pattern: "GATC"},
+                2: {text: "The quick brown fox jumps over the lazy dog", pattern: "the"},
+                3: {text: "function calculateSum() { return a + b; }", pattern: "function"},
+                4: {text: "ABCDEFGHIJKLMNOP", pattern: "XYZ"}
+            };
+            document.getElementById('searchText').value = tests[testNum].text;
+            document.getElementById('searchPattern').value = tests[testNum].pattern;
+        }
+
+        async function runStringMatching() {
+            const text = document.getElementById('searchText').value;
+            const pattern = document.getElementById('searchPattern').value;
+            const algorithm = document.getElementById('stringAlgorithm').value;
+            
+            if (!text || !pattern) {
+                alert('Please enter both text and pattern!');
+                return;
+            }
+
+            const response = await fetch('/run_string_matching', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({text, pattern, algorithm})
+            });
+
+            const result = await response.json();
+            
+            let highlightedText = result.text;
+            if (result.positions.length > 0) {
+                const segments = [];
+                let lastIndex = 0;
+                
+                for (const pos of result.positions) {
+                    segments.push(result.text.substring(lastIndex, pos));
+                    segments.push(`<span class="highlight">${result.text.substring(pos, pos + result.pattern.length)}</span>`);
+                    lastIndex = pos + result.pattern.length;
+                }
+                segments.push(result.text.substring(lastIndex));
+                highlightedText = segments.join('');
+            }
+            
+            const output = `
+                <div class="result-item">
+                    <strong>Text:</strong>
+                    <span style="font-family: 'Courier New', monospace;">${highlightedText}</span>
+                </div>
+                <div class="result-item">
+                    <strong>Pattern:</strong>
+                    <span class="highlight">${result.pattern}</span>
+                </div>
+                <div class="result-item">
+                    <strong>Found at positions:</strong>
+                    <span>${result.positions.length > 0 ? result.positions.join(', ') : 'Not found'}</span>
+                </div>
+                <div class="result-item">
+                    <strong>Matches:</strong>
+                    <span>${result.positions.length}</span>
+                </div>
+                <div class="result-item">
+                    <strong>Algorithm:</strong>
+                    <span>${result.algorithm}</span>
+                </div>
+                <div class="result-item">
+                    <strong>Execution Time:</strong>
+                    <span>${result.time}</span>
+                </div>
+            `;
+            
+            document.getElementById('stringOutput').innerHTML = output;
+            document.getElementById('stringResult').classList.add('show');
+        }
+
+        // TSP
+        function loadTSPTest(testNum) {
+            const tests = {
+                1: "[[0,10,15,20],[10,0,35,25],[15,35,0,30],[20,25,30,0]]",
+                2: "[[0,29,20,21,16],[29,0,15,17,28],[20,15,0,28,23],[21,17,28,0,30],[16,28,23,30,0]]",
+                3: "[[0,10,15,20,25,30],[10,0,35,25,20,15],[15,35,0,30,20,25],[20,25,30,0,15,10],[25,20,20,15,0,35],[30,15,25,10,35,0]]",
+                4: "[[0,5,10,15],[5,0,8,12],[10,8,0,6],[15,12,6,0]]"
+            };
+            document.getElementById('tspMatrix').value = tests[testNum];
+        }
+
+        async function runTSP() {
+            const matrixStr = document.getElementById('tspMatrix').value;
+            const algorithm = document.getElementById('tspAlgorithm').value;
+            
+            let matrix;
+            try {
+                matrix = JSON.parse(matrixStr);
+            } catch (e) {
+                alert('Invalid matrix format! Please use valid JSON.');
+                return;
+            }
+
+            const response = await fetch('/run_tsp', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({matrix, algorithm})
+            });
+
+            const result = await response.json();
+            
+            const pathStr = result.path.map(i => `City ${i}`).join(' → ') + ` → City ${result.path[0]}`;
+            
+            const output = `
+                <div class="result-item">
+                    <strong>Optimal Path:</strong>
+                    <span class="highlight">${pathStr}</span>
+                </div>
+                <div class="result-item">
+                    <strong>Total Cost:</strong>
+                    <span>${result.cost}</span>
+                </div>
+                <div class="result-item">
+                    <strong>Algorithm:</strong>
+                    <span>${result.algorithm}</span>
+                </div>
+                <div class="result-item">
+                    <strong>Execution Time:</strong>
+                    <span>${result.time}</span>
+                </div>
+                <div class="result-item">
+                    <strong>Number of Cities:</strong>
+                    <span>${matrix.length}</span>
+                </div>
+            `;
+            
+            document.getElementById('tspOutput').innerHTML = output;
+            document.getElementById('tspResult').classList.add('show');
+        }
+    </script>
+</body>
+</html>
+
